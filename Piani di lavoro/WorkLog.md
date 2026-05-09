@@ -43,6 +43,24 @@
 - ✅ 1.20 DataSeeder: 3 registi, 4 film, 3 cinema, 5 proiezioni
 - ✅ 1.21 Build: 0 errori
 
+### [08/05/2026] — Commit: MariaDB + test API
+- ✅ Installato MariaDB 12.2.2 (porta 3306)
+- ✅ Database `cinema_db` creato (utf8mb4)
+- ✅ Migration `InitialCreate` applicata — tabelle: Registi, Film, Cinemas, Proiezioni
+- ✅ Seeding eseguito: 3 registi, 4 film, 3 cinema, 5 proiezioni
+- ✅ App avviata su `http://localhost:5114`
+- ✅ Test CRUD:
+  - GET /registi → 3 elementi (ordinati per Cognome) ✅
+  - GET /film → 4 elementi (ordinati per Titolo, con RegistaNome) ✅
+  - GET /cinema → 3 elementi (ordinati per Nome) ✅
+  - GET /proiezioni → 5+ elementi (ordinati per Data/Ora) ✅
+  - POST /proiezioni → 201 Created ✅
+  - DUPLICATE POST → 409 Conflict ✅
+  - GET /registi/404 → 404 Not Found ✅
+- ✅ Swagger UI funzionante su `/swagger`
+- ✅ NSwag OpenAPI spec su `/swagger/v1/swagger.json`
+- ✅ Default cover fallback: `DEFAULT_COVER_IMAGE_PATH` da .env
+
 ### Struttura progetto
 ```
 app_cinema/backend/CinemaWebApi/
